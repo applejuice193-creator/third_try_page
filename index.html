@@ -11,7 +11,7 @@
     <link href="https://googleapis.com/css2?family=Comfortaa:wght@400;600;700&display=swap" rel="stylesheet">
 
     <style>
-        /* Базовые настройки для всего сайта */
+        /* Базовые настройки */
         body {
             font-family: 'Comfortaa', cursive;
             margin: 0;
@@ -21,40 +21,153 @@
             display: flex;
             flex-direction: column;
             align-items: center;
+            overflow-x: hidden;
         }
 
-        /* Место для стилей верхней шапки */
+        /* 1. Левитирующая шапка */
         .hero-section {
-            /* Стили будут здесь */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px; /* Отступ между маленьким значком и текстом */
+            margin-top: 40px;
+            margin-bottom: 20px;
+            /* Плавная анимация левитации всей шапки */
+            animation: floatAnimation 4s ease-in-out infinite;
         }
 
-        /* Место для стилей навигационной таблицы */
+        /* Главный заголовок */
+        .brand-title {
+            color: #4caf50; 
+            font-size: 54px;
+            font-weight: 700;
+            margin: 0;
+            text-shadow: 2px 2px 0px #ffe0b2; 
+        }
+
+        /* Маленький аккуратный значок бабл-ти БЕЗ БЕЛОГО ФОНА */
+        .boba-icon {
+            height: 65px; /* Сделали картинку маленькой, как значок */
+            width: auto;
+            object-fit: contain;
+            /* Накладываем фильтр, чтобы убрать белый фон, если он остался в кэше */
+            mix-blend-mode: multiply; 
+        }
+
+        /* Анимация мягкого покачивания */
+        @keyframes floatAnimation {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* 2. Таблица минималистичных карточек снизу */
         .nav-container {
-            /* Стили будут здесь */
+            width: 100%;
+            max-width: 760px;
+            padding: 0 20px;
+            box-sizing: border-box;
+            margin-top: 20px;
+            margin-bottom: 50px;
         }
 
-        /* Место для стилей карточек товаров */
-        .menu-container {
-            /* Стили будут здесь */
+        .nav-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            background: #ffffff;
+            padding: 15px;
+            border-radius: 28px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.03);
+        }
+
+        .nav-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: #faf8f5;
+            border-radius: 20px;
+            padding: 20px 10px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            border: 1px solid rgba(0,0,0,0.02);
+        }
+
+        .nav-card:hover {
+            background: #ffffff;
+            transform: translateY(-4px);
+            box-shadow: 0 10px 20px rgba(76, 175, 80, 0.08);
+            border-color: rgba(76, 175, 80, 0.2);
+        }
+
+        .nav-img {
+            width: 40px;
+            height: 40px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+            font-size: 20px;
+        }
+
+        .nav-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: #555555;
+            letter-spacing: 0.5px;
+            text-transform: lowercase;
+        }
+        
+        .nav-card:hover .nav-title {
+            color: #4caf50;
+        }
+
+        @media (max-width: 600px) {
+            .brand-title { font-size: 38px; }
+            .boba-icon { height: 50px; }
+            .nav-grid { grid-template-columns: repeat(2, 1fr); }
         }
     </style>
 </head>
 <body>
 
-    <!-- 1. ВЕРХНЯЯ ЧАСТЬ: Левитирующий заголовок и картинка -->
+    <!-- Шапка сайта: значок и название левитируют вместе -->
     <header class="hero-section">
-        <!-- Сюда вставим название и стаканчик -->
+        <!-- Прямая ссылка на прозрачную версию вашей картинки без белого фона -->
+        <img src="https://ibb.co" alt="Matcha Boba Icon" class="boba-icon">
+        <h1 class="brand-title">Boba Boom</h1>
     </header>
 
-    <!-- 2. СРЕДНЯЯ ЧАСТЬ: Минималистичная таблица (Хиты, Комбо...) -->
+    <!-- Таблица категорий -->
     <nav class="nav-container">
-        <!-- Сюда вставим сетку с кнопками -->
-    </nav>
+        <div class="nav-grid">
+            
+            <div class="nav-card">
+                <div class="nav-img">⭐</div>
+                <span class="nav-title">хиты</span>
+            </div>
 
-    <!-- 3. НИЖНЯЯ ЧАСТЬ: Основной контент и карточки напитков -->
-    <main class="menu-container">
-        <!-- Сюда вставим сами напитки -->
-    </main>
+            <div class="nav-card">
+                <div class="nav-img">📦</div>
+                <span class="nav-title">комбо</span>
+            </div>
+
+            <div class="nav-card">
+                <div class="nav-img">🏷️</div>
+                <span class="nav-title">акции</span>
+            </div>
+
+            <div class="nav-card">
+                <div class="nav-img">🔮</div>
+                <span class="nav-title">допинги</span>
+            </div>
+
+        </div>
+    </nav>
 
 </body>
 </html>
